@@ -9,15 +9,15 @@ const TELEGRAM_TOKEN = process.env.BOT_TOKEN;
 
 app.post(`/bot${TELEGRAM_TOKEN}`, async (req, res) => {
   const message = req.body.message;
-  
+
   if (message && message.text) {
     const chatId = message.chat.id;
     const text = message.text;
 
-    let responseText = `¡Hola! Recibí tu mensaje: "${text}"`;
+    let responseText = `¡Hola! Recibí tu mensaje: ${text}`;
 
     if (text === '/start') {
-      responseText = '¡Hola! Tu bot ya está activo y escuchando tus órdenes.';
+      responseText = '¡Hola! Tu bot ya está funcionando correctamente.';
     }
 
     try {
@@ -34,9 +34,11 @@ app.post(`/bot${TELEGRAM_TOKEN}`, async (req, res) => {
 });
 
 app.get('/', (req, res) => {
-  res.send('Bot funcionando correctamente.');
+  res.send('Bot de Telegram funcionando correctamente');
 });
 
 app.listen(PORT, () => {
-  console.log(`Servidor iniciado en puerto ${PORT}`);
+  console.log(`Servidor corriendo en el puerto ${PORT}`);
 });
+
+// listo
